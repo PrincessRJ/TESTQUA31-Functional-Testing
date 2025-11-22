@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UC Student Portal - Login (Mock)</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f0bada, #f5c7eb);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 350px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      background: #ffc7f1;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffcdf8;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #e60000;
+    }
+
+    .success {
+      color: #009900;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <h1>UC Student Portal Login</h1>
+
+    <form id="loginForm">
+      <label for="username">Username:</label>
+      <input id="username" type="text" placeholder="Enter username">
+
+      <label for="password">Password:</label>
+      <input id="password" type="password" placeholder="Enter password">
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    const VALID_USERNAME = "validUser";
+    const VALID_PASSWORD = "ValidPass1"; 
+    let failedAttempts = 0;
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      // If locked
+      if (failedAttempts >= 3) {
+        message.textContent = "Your account is locked. Contact administrator.";
+        message.className = "error";
+        return;
+      }
+
+      // Empty fields
+      if (!username || !password) {
+        failedAttempts++;
+        if (failedAttempts >= 3) {
+          message.textContent = "Your account is locked. Contact administrator.";
+        } else {
+          message.textContent = "All fields are required.";
+        }
+        message.className = "error";
+        return;
+      }
+
+      // Password length
+      if (password.length < 8) {
+        failedAttempts++;
+        if (failedAttempts >= 3) {
+          message.textContent = "Your account is locked. Contact administrator.";
+        } else {
+          message.textContent = "Password must be at least 8 characters long.";
+        }
+        message.className = "error";
+        return;
+      }
+
+      // Check credentials
+      if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+        message.textContent = "Login successful! (Redirecting to dashboard...)";
+        message.className = "success";
+        failedAttempts = 0;
+      } else {
+        failedAttempts++;
+        if (failedAttempts >= 3) {
+          message.textContent = "Your account is locked. Contact administrator.";
+        } else {
+          message.textContent = "Invalid login credentials.";
+        }
+        message.className = "error";
+      }
+    });
+  </script>
+
+</body>
+</html>
